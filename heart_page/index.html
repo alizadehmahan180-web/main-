@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>❤️ For You</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap');
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      background: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: -10%;
+      width: 120%;
+      height: 140%;
+      background:
+        linear-gradient(45deg, transparent 75%, #ff69b4 75%, #ff69b4 80%, transparent 80%),
+        linear-gradient(135deg, transparent 70%, #e60000 70%, #e60000 75%, transparent 75%),
+        linear-gradient(25deg, transparent 80%, #ff1493 80%, #ff1493 85%, transparent 85%);
+      background-size: 60px 60px;
+      opacity: 0.1;
+      z-index: 0;
+    }
+
+    .circle-heart {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      grid-template-rows: repeat(10, 1fr);
+      gap: 4px;
+      width: 260px;
+      height: 260px;
+      place-items: center;
+      margin-bottom: 30px;
+    }
+
+    .heart, .explosion-heart, .bubble-heart {
+      width: 14px;
+      height: 14px;
+      background: #e60000;
+      position: relative;
+      transform: rotate(-45deg);
+      animation: pulse 2s infinite ease-in-out, colorCycle 5s infinite linear;
+      box-shadow:
+        0 0 3px 1px rgba(230,0,0,0.5),
+        0 0 6px 2px rgba(255,105,180,0.3),
+        0 0 9px 3px rgba(255,105,180,0.2);
+    }
+
+    .heart::before, .heart::after,
+    .explosion-heart::before, .explosion-heart::after,
+    .bubble-heart::before, .bubble-heart::after {
+      content: "";
+      position: absolute;
+      width: inherit;
+      height: inherit;
+      background: inherit;
+      border-radius: 50%;
+    }
+
+    .heart::before { top: -7px; left: 0; }
+    .heart::after { top: 0; left: 7px; }
+
+    .empty { width: 14px; height: 14px; opacity: 0; }
+
+    @keyframes pulse {
+      0%,100% { transform: rotate(-45deg) scale(1); }
+      50% { transform: rotate(-45deg) scale(1.2); }
+    }
+
+    @keyframes colorCycle {
+      0%   { background: hsl(0,100%,50%); }
+      25%  { background: #ff0095; }
+      50%  { background: #f200ff; }
+      75%  { background: #bb00ff; }
+      100% { background: #f62285; }
+    }
+
+    .explosion-heart {
+      position: absolute;
+      animation: explode 1s forwards;
+      pointer-events: none;
+      box-shadow:
+        0 0 6px 2px rgba(230,0,0,0.8),
+        0 0 12px 4px rgba(255,105,180,0.6),
+        0 0 18px 6px rgba(255,105,180,0.4);
+    }
+    .explosion-heart::before { top: -7px; left: 0; }
+    .explosion-heart::after { top: 0; left: 7px; }
+
+    @keyframes explode {
+      0% { opacity: 1; transform: translate(0,0) rotate(-45deg) scale(1); }
+      100% { opacity: 0; transform: translate(var(--x,0),var(--y,0)) rotate(-45deg) scale(0.5); }
+    }
+
+    .bubble-heart {
+      position: fixed;
+      bottom: -20px;
+      width: 20px;
+      height: 20px;
+      background: #ff69b4;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      animation: rise 5s linear forwards;
+      opacity: 0.8;
+      z-index: 10;
+    }
+    .bubble-heart::before { top: -10px; left: 0; }
+    .bubble-heart::after { top: 0; left: 10px; }
+
+    @keyframes rise {
+      0%   { transform: translateY(0) rotate(-45deg) scale(1); opacity: 0.8; }
+      100% { transform: translateY(-120vh) rotate(-45deg) scale(1.5); opacity: 0; }
+    }
+
+    #surprise-btn {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 2.4rem;
+      color: #b0003a;
+      background: none;
+      border: 3px solid #ff1493;
+      padding: 20px 40px;
+      border-radius: 25px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.3s ease;
+      z-index: 10;
+    }
+    #surprise-btn.clicked { font-size: 3rem; color: #ff1493; border-color: #ff1493; }
+
+    .fairy {
+      position: fixed;
+      top: 10%;
+      width: 50px;
+      height: 50px;
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      animation: flyAcross 6s linear forwards;
+      pointer-events: none;
+      filter: drop-shadow(0 0 5px #f0a);
+      z-index: 10000;
+    }
+    @keyframes flyAcross {
+      0%   { transform: translateX(-60px) translateY(0) scale(0.7) rotate(0); opacity: 0.9; }
+      50%  { opacity: 1; }
+      100% { transform: translateX(110vw) translateY(30px) scale(1) rotate(20deg); opacity: 0; }
+    }
+
+    @media (max-width: 480px) {
+      .circle-heart { width: 180px; height: 180px; gap: 3px; }
+      .heart,.explosion-heart,.bubble-heart { width: 10px; height: 10px; }
+      .heart::before,.heart::after { width: 10px; height: 10px; }
+      #surprise-btn { font-size: 1.5rem; padding: 15px 30px; }
+      #surprise-btn.clicked { font-size: 2rem; }
+      .fairy { width: 30px; height: 30px; }
+    }
+
+/* انیمیشن برگشت */
+@keyframes backFade {
+  0% { opacity: 0; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.btn-back {
+  animation: backFade 0.6s ease;
+}
+
+.fairy-explosion {
+  position: fixed;            /* نسبت به ویوپورت، هماهنگ با getBoundingClientRect */
+  width: 50px; height: 50px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  animation: flyAway 6s linear forwards; /* تا کامل از کادر خارج شه */
+  will-change: transform, opacity;
+  z-index: 10000;
+}
+
+@keyframes flyAway {
+  0%   { opacity: 1; transform: translate(0,0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(0.6); }
+}
+
+
+  </style>
+</head>
+<body>
+  <div class="circle-heart">
+    <div class="empty"></div><div class="heart"></div><div class="heart"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="heart"></div><div class="heart"></div><div class="empty"></div>
+    <div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="empty"></div><div class="empty"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div>
+    <div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div>
+    <div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div>
+    <div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div>
+    <div class="empty"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="empty"></div>
+    <div class="empty"></div><div class="empty"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="empty"></div><div class="empty"></div>
+    <div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="heart"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div>
+    <div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="heart"></div><div class="heart"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div>
+    <div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div><div class="empty"></div>
+  </div>
+
+  <button id="surprise-btn">You are Beautiful Girl</button>
+  <script>
+    // 💫 قلب حبابی
+    function createBubbleHeart() {
+      const bubble = document.createElement('div');
+      bubble.classList.add('bubble-heart');
+      bubble.style.left = (Math.random() * 80 + 10) + 'vw';
+      const duration = (Math.random() * 3 + 4).toFixed(2);
+      bubble.style.animationDuration = duration + 's';
+      document.body.appendChild(bubble);
+      bubble.addEventListener('animationend', () => bubble.remove());
+    }
+
+    // ترکیب قلب‌های حبابی با بازه زمانی
+    setInterval(() => {
+      createBubbleHeart();
+    }, 600);
+
+    // ❤️ انفجار قلب
+    function createExplosionHearts(x, y) {
+      const count = 15;
+      for (let i = 0; i < count; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('explosion-heart');
+        heart.style.left = x + 'px';
+        heart.style.top = y + 'px';
+
+        const angle = Math.random() * 2 * Math.PI;
+        const radius = 80 + Math.random() * 40;
+        const dx = Math.cos(angle) * radius;
+        const dy = Math.sin(angle) * radius;
+
+        heart.style.setProperty('--x', dx + 'px');
+        heart.style.setProperty('--y', dy + 'px');
+
+        document.body.appendChild(heart);
+        heart.addEventListener('animationend', () => heart.remove());
+      }
+    }
+
+    // انفجار قلب روی کلیک
+    document.body.addEventListener('click', (e) => {
+      createExplosionHearts(e.clientX, e.clientY);
+    });
+  </script>
+
+   <audio id="bg-music" preload="auto" src=Fall-In-Love-chosic.com_.mp3></audio>
+<script>
+  function playMusicOnce() {
+    const audio = document.getElementById('bg-music');
+    audio.play().catch(() => {
+      console.log('Playback prevented by browser.');
+    });
+    document.removeEventListener('click', playMusicOnce);
+    document.removeEventListener('touchstart', playMusicOnce);
+  }
+
+  document.addEventListener('click', playMusicOnce);
+  document.addEventListener('touchstart', playMusicOnce);
+</script>
+
+
+<button id="hidden-play-btn" style="
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  opacity: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 9999;
+"></button>
+
+<script>
+  const btnHidden = document.getElementById('hidden-play-btn'); // دکمه مخفی برای آهنگ 
+  const audio = document.getElementById('bg-music');
+
+  btnHidden.addEventListener('click', () => {
+    audio.play().then(() => {
+      btnHidden.remove();
+    }).catch(err => {
+      console.log('Playback error:', err);
+      btnHidden.remove();
+    });
+  });
+</script>
+
+
+
+ <script>
+  const btn = document.getElementById('surprise-btn');
+  const fairyImages = ['1754660411740.png','1754660489881.png','1754660534844.png'];
+  const originalText = btn.textContent;
+
+  let explosionIntervalId = null;
+  let explosionTimerId = null;
+
+  btn.addEventListener('click', (e) => {
+    // تا روی دکمه می‌زنیم، انفجار قلب‌های کلیک بدنه اجرا نشه (اختیاری)
+    e.stopPropagation();
+
+    if (btn.classList.contains('clicked')) {
+      // برگشت
+      btn.classList.remove('clicked');
+      btn.textContent = originalText;
+
+      // افکت برگشت
+      btn.classList.add('btn-back');
+      setTimeout(() => btn.classList.remove('btn-back'), 600);
+
+      // پاکسازی هر interval/timer انفجار اگه هنوز فعّاله
+      if (explosionIntervalId) { clearInterval(explosionIntervalId); explosionIntervalId = null; }
+      if (explosionTimerId) { clearTimeout(explosionTimerId); explosionTimerId = null; }
+      return;
+    }
+
+    // رفتن به حالت سوپرایز
+    btn.classList.add('clicked');
+    btn.textContent = 'You just made my day! ❤️';
+
+    // مختصات لحظه‌ای مرکز دکمه
+    const { left, top, width, height } = btn.getBoundingClientRect();
+    const centerX = left + width / 2;
+    const centerY = top + height / 2;
+
+    // انفجار 3 ثانیه‌ای پری‌ها از اطراف دکمه
+    explosionIntervalId = setInterval(() => {
+      const fairy = document.createElement('div');
+      fairy.className = 'fairy-explosion';
+      fairy.style.left = `${centerX}px`;
+      fairy.style.top = `${centerY}px`;
+
+      const img = fairyImages[Math.floor(Math.random() * fairyImages.length)];
+      fairy.style.backgroundImage = `url(${img})`;
+
+      const angle = Math.random() * 2 * Math.PI;
+      const distance = 180 + Math.random() * 140;  // برد بیشتر برای خروج کامل
+      fairy.style.setProperty('--x', `${Math.cos(angle) * distance}px`);
+      fairy.style.setProperty('--y', `${Math.sin(angle) * distance}px`);
+
+      document.body.appendChild(fairy);
+      fairy.addEventListener('animationend', () => fairy.remove());
+    }, 120); // هر 0.12s یه پری
+
+    // بعد از 3s ساخت پری‌ها رو متوقف کن
+    explosionTimerId = setTimeout(() => {
+      if (explosionIntervalId) { clearInterval(explosionIntervalId); explosionIntervalId = null; }
+    }, 3000);
+
+  });
+</script>
+</body>
+</html>
